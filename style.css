@@ -197,6 +197,7 @@ a.c-img:hover { transform: translateY(-4px) rotate(0deg) !important; box-shadow:
 .c-item:nth-child(3) .c-img { transform: rotate(-0.8deg); }
 .c-item:nth-child(4) .c-img { transform: rotate(0.9deg); }
 .c-item:nth-child(5) .c-img { transform: rotate(-1.5deg); }
+.c-item:nth-child(6) .c-img { transform: rotate(1.1deg); }
 .c-plate { position: absolute; z-index: 2; bottom: -36px; max-width: 340px; background: var(--band); color: var(--band-text); padding: 16px 20px 18px; border-left: 4px solid var(--mist); }
 .c-item:nth-child(odd) .c-plate { right: -14%; }
 .c-item:nth-child(even) .c-plate { left: -14%; border-left: 0; border-right: 4px solid var(--mist); }

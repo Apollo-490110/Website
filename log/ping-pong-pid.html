@@ -55,6 +55,8 @@
       <li><strong>The chip got warm and the motor died.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been.</li>
     </ul>
 
+    <p>For the code, I worked off a reference sketch written with an AI assistant, so I could put my time into the hardware and the tuning, then adapted it to my rig.</p>
+
     <h2>What PID actually is</h2>
     <p>Before touching the circuit, the first thing I learned was that PID is actually just a maths equation. I didn't expect it to be that simple. The sensor measures where the ball is, and the error is the gap between that and where I want it. The three terms each turn that error into a push from the fan:</p>
     <ul>
