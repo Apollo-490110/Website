@@ -66,7 +66,11 @@
     <h2>Learning on the rig</h2>
     <p>Most of what I learned came from the rig itself. I had the Serial Plotter and Serial Monitor logging all my variables, so I could see how everything reacted to each other, and to me. I could turn a knob and watch the number, the ball and the graph all change at once. It was constantly surprising me.</p>
 
-    <div class="media-gap">MEDIA GAP: Serial Plotter screenshot</div>
+    <div class="media-pair">
+      <figure class="photo" style="flex: 1"><img src="img/pid-pd-low-d.jpg" width="1400" height="758" alt="Serial Plotter: ball height swinging between about 13 and 19.6 cm around a 16 cm target line"><figcaption>P and D, lower D</figcaption></figure>
+      <figure class="photo" style="flex: 1"><img src="img/pid-pd-more-d.jpg" width="1400" height="758" alt="Serial Plotter: ball height swinging between about 13 and 20 cm around a 16 cm target line"><figcaption>P and D, more D: no calmer</figcaption></figure>
+    </div>
+    <p>Each graph is straight off the Serial Plotter: the blue line is the target height, the orange line is where the ball actually is, in cm.</p>
 
     <h2>Theory vs reality</h2>
     <p>The Ziegler-Nichols method was new to me too, which made it a good test of theory against the real thing. With only P turned on, I turned Kp up until the ball oscillated about 3 cm around the target in a steady rhythm. That happened at Kp = 8.35, with one bounce every 1.12 seconds. Ziegler-Nichols turns those two numbers into all three gains.</p>
@@ -82,10 +86,15 @@
     </div>
     <p>In practice the textbook gains were far too aggressive, and adding more D made it worse. The method assumes the system reacts quickly, but my sensor takes the middle of its last three readings, so it's always slightly behind the ball. The fan kept reacting to where the ball was, not where it is. Ziegler-Nichols gave me a starting point, not the answer.</p>
 
-    <div class="media-gap">MEDIA GAP: Ziegler-Nichols ideal plot next to the real response</div>
+    <figure class="photo"><img src="img/pid-zn-ideal.jpg" width="1320" height="880" alt="Four sketched plots of what Ziegler-Nichols tuning should look like: Kp too low, Kp equal to Ku with steady waves, Kp too high, and a tuned step response"><figcaption>The theory: what the plotter should look like at each stage (a sketch, not real data)</figcaption></figure>
+    <figure class="photo"><img src="img/pid-ku.jpg" width="1400" height="758" alt="Serial Plotter: real P-only oscillation, ball height swinging between about 11 and 21 cm around a 16 cm target"><figcaption>The reality: my P-only test at Kp = 8.35</figcaption></figure>
 
     <h2>Tuning by feel</h2>
-    <p>The ball is very light and doesn't move evenly in the tube, so my goal was to get it floating as steady as possible for my rig. I turned the knobs by feel and watched how the data came out. I started around P 5, D 1.5 and a bit of I, about 0.25. To cut the choppiness and make the swings less aggressive, I eventually brought both P and D down. P 3, I 1.2, D 0.5 held the ball within about ±1 cm at 16 cm, and dropping I to 0.5 noticeably reduced the sway.</p>
+    <p>The ball is very light and doesn't move evenly in the tube, so my goal was to get it floating as steady as possible for my rig. I turned the knobs by feel and watched how the data came out. I started around P 5, D 1.5 and a bit of I, about 0.25. To cut the choppiness and make the swings less aggressive, I eventually brought both P and D down. P 3, I 1.2, D 0.5 held the ball within about ±1 cm at 16 cm, and bringing I down, first to 0.8 and then 0.5, noticeably reduced the sway.</p>
+    <div class="media-pair">
+      <figure class="photo" style="flex: 1"><img src="img/pid-i12.jpg" width="1400" height="758" alt="Serial Plotter: ball height staying between about 14.5 and 17 cm around a 16 cm target"><figcaption>P 3, I 1.2, D 0.5</figcaption></figure>
+      <figure class="photo" style="flex: 1"><img src="img/pid-i08.jpg" width="1400" height="758" alt="Serial Plotter: ball height mostly sitting just above a 16 cm target line with small dips"><figcaption>I down to 0.8: less sway</figcaption></figure>
+    </div>
     <p>Final settings: P 3, I 0.5, D 0.5.</p>
 
     <h2>What's next</h2>
