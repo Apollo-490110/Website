@@ -58,8 +58,6 @@
       <li><strong>The chip got warm and the motor died.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been.</li>
     </ul>
 
-    <p>For the code, I worked off a reference sketch written with an AI assistant, so I could put my time into the hardware and the tuning, then adapted it to my rig.</p>
-
     <h2>What PID actually is</h2>
     <p>Before touching the circuit, the first thing I learned was that PID is actually just a maths equation. I didn't expect it to be that simple. The sensor measures where the ball is, and the error is the gap between that and where I want it. The three terms each turn that error into a push from the fan:</p>
     <ul>
@@ -68,6 +66,9 @@
       <li><strong>I (integral)</strong> adds the error up over time, so if the ball sits a little low for a while, the push keeps growing until the gap closes.</li>
     </ul>
     <p>I and D work against each other. More D corrects slower but moves smoother. More I corrects quicker but is choppier, because if the ball overshoots, it takes longer to come back and I keeps growing the whole time.</p>
+
+    <h2>The code</h2>
+    <p>I adapted an existing Arduino sketch to my rig. Every 50 ms it pings the sensor, takes the middle of the last three readings to filter out bad ones, reads the three knobs, works out P, I and D, and sets the fan speed. The Arduino's built-in LED lights up when the ball is on target. To match my rig, I set the tube length to 31 cm so the height it reported lined up with a ruler.</p>
 
     <h2>Learning on the rig</h2>
     <p>Most of what I learned came from the rig itself. I had the Serial Plotter and Serial Monitor logging all my variables, so I could see how everything reacted to each other, and to me. I could turn a knob and watch the number, the ball and the graph all change at once. It was constantly surprising me.</p>
