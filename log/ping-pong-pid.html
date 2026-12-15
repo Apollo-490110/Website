@@ -46,10 +46,12 @@
 
     <h2>The electronics</h2>
     <p>The brain is an Arduino Uno. An L293D chip drives the fan motor from a bench supply at 15 V, and an HC-SR04 ultrasonic sensor measures how far down the ball is. Three potentiometers act as live knobs for P, I and D, so I can tune while it runs. There's also a switch to enable the motor, and a button that bumps the target up by 6 cm so I can test how it reacts to a sudden change.</p>
+    <figure class="photo"><img src="img/pid-breadboard.jpg" width="1400" height="1050" alt="Breadboard with three blue potentiometers, a toggle switch, a push button, a buzzer and the L293D chip, wired to the Arduino, with a multimeter and the bench supply behind"><figcaption>Three knobs for P, I and D, the enable switch and the step button, with the L293D further along the board</figcaption></figure>
+
     <p>Things didn't work first time:</p>
     <ul>
       <li><strong>The motor spun backwards.</strong> I noticed because I could feel air pushing out of the base instead of up the pipe. I had the motor wires crossed over.</li>
-      <li><strong>The enable switch was wired wrong.</strong> It's a three-pin slide switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round.</li>
+      <li><strong>The enable switch was wired wrong.</strong> It's a three-pin toggle switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round.</li>
       <li><strong>The chip got warm and the motor died.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been.</li>
     </ul>
 
