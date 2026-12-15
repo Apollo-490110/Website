@@ -27,7 +27,7 @@
     <p class="when">Log 004 · 15 Dec 2026</p>
     <h1>Ping Pong PID</h1>
 
-    <p>PID loops are an essential part of robotics and automation, and university never covered them. So I decided to teach myself, using what I had at hand: a fan, a pipe, a ping pong ball and an Arduino. The goal is simple. Float the ball in the pipe and hold it at a set height.</p>
+    <p>PID loops are an essential part of robotics and automation, and university never covered them. So I decided to teach myself, mostly using parts I already had, recycled from past projects. The goal was simple. Have the ball in the pipe and have it hover at a set height.</p>
 
     <div class="media-pair">
       <figure class="photo" style="flex: 0.75"><img src="img/pid-hover.jpg" width="1050" height="1400" alt="An orange ping pong ball floating halfway up a clear pipe held in a clamp stand, with the fan motor clamped underneath"><figcaption>Holding at 10 cm</figcaption></figure>
@@ -35,8 +35,8 @@
     </div>
 
     <h2>Gathering the parts</h2>
-    <p>The ball came from home and the fan came from a model construction kit. The pipe I had to order: 350 mm long, with a 42 mm bore for a 40 mm ball.</p>
-    <p>My first propeller was a small yellow one I ordered online. It didn't give enough lift, because it didn't make a seal with the pipe and the air just escaped round the sides. I swapped it for a bigger propeller from a model kit, but that didn't fit the motor shaft, so I ordered a plastic 4–2 mm quick reducing adapter from eBay.</p>
+    <p>All the electronics components I already had from previous circuits I had dismantled. The ball came from home and the fan came from a model construction kit. The pipe I had to order: 350 mm long, with a 42 mm bore for a 40 mm ball.</p>
+    <p>My first propeller was a small yellow one I got from Amazon. It didn't give enough lift, because it didn't make a seal with the pipe and the air just escaped round the sides. I swapped it for a bigger propeller from a model kit, but that didn't fit the motor shaft, so I had to order a 4 mm to 2 mm reducing adapter from eBay.</p>
 
     <h2>Building the rig</h2>
     <p>For the first few days I had no clamp stand. I held the pipe by hand at first, then sat it on two 9 V batteries, with the motor taped to my desk.</p>
@@ -50,7 +50,7 @@
     </div>
 
     <h2>The electronics</h2>
-    <p>The brain is an Arduino Uno. An L293D chip drives the fan motor from a bench supply at 15 V, and an HC-SR04 ultrasonic sensor measures how far down the ball is. Three potentiometers act as live knobs for P, I and D, so I can tune while it runs. There's also a switch to enable the motor, and a button that bumps the target up by 6 cm so I can test how it reacts to a sudden change.</p>
+    <p>The brain of the controller is an Arduino Uno. An L293D chip drives the fan motor from a bench supply at 15 V, and an HC-SR04 ultrasonic sensor measures how far down the ball is. Three potentiometers act as live knobs for P, I and D, so I can tune while it runs. There's also a switch to enable the motor, and a button that bumps the target up by 6 cm so I can test that the ball floats relative to the target height I set, to ensure that I don’t just have the controller working at one set height.</p>
     <figure class="photo"><img src="img/pid-breadboard.jpg" width="1400" height="1050" alt="Breadboard with three blue potentiometers, a toggle switch, a push button, a buzzer and the L293D chip, wired to the Arduino, with a multimeter and the bench supply behind"><figcaption>Three knobs for P, I and D, the enable switch and the step button, with the L293D further along the board</figcaption></figure>
 
 
@@ -61,13 +61,13 @@
       <li><strong>D (derivative)</strong> looks at how fast the error is changing. If the ball is shooting up towards the target, D eases the fan off early so it doesn't overshoot. It smooths things out.</li>
       <li><strong>I (integral)</strong> adds the error up over time, so if the ball sits a little low for a while, the push keeps growing until the gap closes.</li>
     </ul>
-    <p>I and D work against each other. More D corrects slower but moves smoother. More I corrects quicker but is choppier, because if the ball overshoots, it takes longer to come back and I keeps growing the whole time.</p>
+    <p>I found that I and D tended to work against each other. More D corrected slower but moved smoother. More I corrected quicker but was choppier, because if the ball overshot, it took longer to come back and I keeps growing the whole time.</p>
 
     <h2>The code</h2>
-    <p>I adapted an existing Arduino sketch to my rig. Every 50 ms it pings the sensor, takes the middle of the last three readings to filter out bad ones, reads the three knobs, works out P, I and D, and sets the fan speed. The Arduino's built-in LED lights up when the ball is on target.</p>
+    <p>I adapted an existing Arduino sketch to my rig. Every 50 ms it pings the sensor and takes the middle of the last three readings, reads the three knobs, works out P, I and D, and sets the fan speed. The Arduino's built-in LED lights up when the ball is on target.</p>
 
     <h2>Learning on the rig</h2>
-    <p>Most of what I learned came from the rig itself. I had the Serial Plotter and Serial Monitor logging all my variables, so I could see how everything reacted to each other, and to me. I could turn a knob and watch the number, the ball and the graph all change at once. It was constantly surprising me.</p>
+    <p>Most of what I learned came from the rig itself. I had the Serial Plotter and Serial Monitor logging all my variables, so I could see how everything reacted to each other, and to me. I could turn a knob and watch the number, the ball and the graph all change at once.</p>
 
     <div class="media-pair">
       <figure class="photo" style="flex: 1"><img src="img/pid-pd-low-d.jpg" width="1400" height="758" alt="Serial Plotter: ball height swinging between about 13 and 19.6 cm around a 16 cm target line"><figcaption>P and D, lower D</figcaption></figure>
@@ -100,17 +100,18 @@
     </div>
     <p>Final settings: P 3, I 0.5, D 0.5.</p>
 
-    <h2>Mistakes, and what each one taught me</h2>
+    <h2>Mistakes</h2>
     <ul>
-      <li><strong>Tiny yellow prop.</strong> It couldn't lift the ball because it didn't seal with the pipe. A bigger prop that fills the 42 mm pipe lifts it at about 11 V, 0.2 A.</li>
+      <li><strong>Tiny yellow prop.</strong> It couldn't lift the ball because it didn't seal with the pipe. A bigger prop that filled the 42 mm pipe lifted it at about 11 V, 0.2 A.</li>
       <li><strong>Motor spinning backwards.</strong> I felt air pushing out of the base instead of up the pipe.</li>
-      <li><strong>Enable switch wired wrong.</strong> It's a three-pin toggle switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round.</li>
+      <li><strong>Enable switch was wired wrong.</strong> It's a three-pin toggle switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round.</li>
       <li><strong>Warm chip, dead motor.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been.</li>
-      <li><strong>All gains at 10, working backwards.</strong> I tuned blind before I knew the sketch prints Kp, Ki and Kd. Start low, raise one gain at a time, and read the numbers.</li>
+      <li><strong>Potentiometers.</strong> The sketch has telemetry for each potentiometer which I mistakenly didn’t use at first. Instead of starting low and raising one gain at a time, I was starting high and wondering why I couldn’t tune the controller or read the graphs clearly.</li>
     </ul>
 
     <h2>What's next</h2>
-    <p>If I did it again, I'd spend more time learning about I. As for the rig, it's done its job. It can be taken apart and the parts used for something else.</p>
+    <p>If I did it again, I'd spend more time learning about I. I'd also look into simulating the system, as it would be interesting to learn how far from a perfect tune my system is.</p>
+    <p>As for the rig, it's done its job. It can be taken apart and the parts used for something else.</p>
   </main>
 
   <footer class="wrap foot">
