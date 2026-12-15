@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ping Pong PID | Riain Dunn</title>
+  <meta name="description" content="Teaching myself PID control by floating a ping pong ball in a pipe with an Arduino, a fan and three knobs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <!-- DRAFT: media gaps below are placeholders until Riain sends photos/video. -->
+  <style>
+    .media-gap { margin: 32px 0; padding: 28px 16px; border: 1px dashed var(--muted); color: var(--muted); font: 400 13px "IBM Plex Mono", monospace; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="logo">riain<span>_</span>log</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../log.html">Log</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap post">
+    <a class="back" href="../log.html">← All entries</a>
+    <p class="when">Log 004 · 15 Dec 2026</p>
+    <h1>Ping Pong PID</h1>
+
+    <p>PID loops are an essential part of robotics and automation, and university never covered them. So I decided to teach myself, using what I had at hand: a fan, a pipe, a ping pong ball and an Arduino. The goal is simple. Float the ball in the pipe and hold it at a set height.</p>
+
+    <div class="media-gap">MEDIA GAP: video of the ball hovering</div>
+
+    <h2>Gathering the parts</h2>
+    <p>The ball came from home and the fan came from a model construction kit. The pipe I had to order: 350 mm long, with a 42 mm bore for a 40 mm ball.</p>
+    <p>My first propeller was a small yellow one I ordered online. It didn't give enough lift, because it didn't make a seal with the pipe and the air just escaped round the sides. I swapped it for a bigger propeller from a model kit, but that didn't fit the motor shaft, so I ordered a plastic 4–2 mm quick reducing adapter from eBay.</p>
+
+    <h2>Building the rig</h2>
+    <p>For the first few days I had no clamp stand. I held the pipe by hand at first, then sat it on two 9 V batteries, with the motor taped to my desk.</p>
+    <p>To stop the ball dropping onto the blades, I made two small holes near the bottom of the pipe with the reamer on my Swiss Army knife, threaded a jumper wire across, and taped it tight. At the top, the ultrasonic distance sensor just fit over the end of the pipe, so I taped it on, looking straight down at the ball.</p>
+
+    <div class="media-gap">MEDIA GAP: photo of the rig</div>
+
+    <h2>The electronics</h2>
+    <p>The brain is an Arduino Uno. An L293D chip drives the fan motor from a bench supply at 15 V, and an HC-SR04 ultrasonic sensor measures how far down the ball is. Three potentiometers act as live knobs for P, I and D, so I can tune while it runs. There's also a switch to enable the motor, and a button that bumps the target up by 6 cm so I can test how it reacts to a sudden change.</p>
+    <p>Things didn't work first time:</p>
+    <ul>
+      <li><strong>The motor spun backwards.</strong> I noticed because I could feel air pushing out of the base instead of up the pipe. I had the motor wires crossed over.</li>
+      <li><strong>The enable switch was wired wrong.</strong> It's a three-pin slide switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round.</li>
+      <li><strong>The chip got warm and the motor died.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been.</li>
+    </ul>
+
+    <h2>What PID actually is</h2>
+    <p>Before touching the circuit, the first thing I learned was that PID is actually just a maths equation. I didn't expect it to be that simple. The sensor measures where the ball is, and the error is the gap between that and where I want it. The three terms each turn that error into a push from the fan:</p>
+    <ul>
+      <li><strong>P (proportional)</strong> is a push sized by how far the ball is from the target. Far away, big push. Close, small push.</li>
+      <li><strong>D (derivative)</strong> looks at how fast the error is changing. If the ball is shooting up towards the target, D eases the fan off early so it doesn't overshoot. It smooths things out.</li>
+      <li><strong>I (integral)</strong> adds the error up over time, so if the ball sits a little low for a while, the push keeps growing until the gap closes.</li>
+    </ul>
+    <p>I and D work against each other. More D corrects slower but moves smoother. More I corrects quicker but is choppier, because if the ball overshoots, it takes longer to come back and I keeps growing the whole time.</p>
+
+    <h2>Learning on the rig</h2>
+    <p>Most of what I learned came from the rig itself. I had the Serial Plotter and Serial Monitor logging all my variables, so I could see how everything reacted to each other, and to me. I could turn a knob and watch the number, the ball and the graph all change at once. It was constantly surprising me.</p>
+
+    <div class="media-gap">MEDIA GAP: Serial Plotter screenshot</div>
+
+    <h2>Theory vs reality</h2>
+    <p>The Ziegler-Nichols method was new to me too, which made it a good test of theory against the real thing. With only P turned on, I turned Kp up until the ball oscillated about 3 cm around the target in a steady rhythm. That happened at Kp = 8.35, with one bounce every 1.12 seconds. Ziegler-Nichols turns those two numbers into all three gains.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Ziegler-Nichols</th><th>Where I ended up</th></tr></thead>
+        <tbody>
+          <tr><td>Kp</td><td>5.01</td><td>3</td></tr>
+          <tr><td>Ki</td><td>8.9</td><td>0.5</td></tr>
+          <tr><td>Kd</td><td>0.70</td><td>0.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In practice the textbook gains were far too aggressive, and adding more D made it worse. The method assumes the system reacts quickly, but my sensor takes the middle of its last three readings, so it's always slightly behind the ball. The fan kept reacting to where the ball was, not where it is. Ziegler-Nichols gave me a starting point, not the answer.</p>
+
+    <div class="media-gap">MEDIA GAP: Ziegler-Nichols ideal plot next to the real response</div>
+
+    <h2>Tuning by feel</h2>
+    <p>The ball is very light and doesn't move evenly in the tube, so my goal was to get it floating as steady as possible for my rig. I turned the knobs by feel and watched how the data came out. I started around P 5, D 1.5 and a bit of I, about 0.25. To cut the choppiness and make the swings less aggressive, I eventually brought both P and D down. P 3, I 1.2, D 0.5 held the ball within about ±1 cm at 16 cm, and dropping I to 0.5 noticeably reduced the sway.</p>
+    <p>Final settings: P 3, I 0.5, D 0.5.</p>
+
+    <h2>What's next</h2>
+    <p>If I did it again, I'd spend more time learning about I. As for the rig, it's done its job. It can be taken apart and the parts used for something else.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© 2026 Riain Dunn</p>
+  </footer>
+</body>
+</html>
