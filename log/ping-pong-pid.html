@@ -9,10 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <!-- DRAFT: media gaps below are placeholders until Riain sends photos/video. -->
-  <style>
-    .media-gap { margin: 32px 0; padding: 28px 16px; border: 1px dashed var(--muted); color: var(--muted); font: 400 13px "IBM Plex Mono", monospace; text-align: center; }
-  </style>
 </head>
 <body>
   <header class="nav">
@@ -33,7 +29,10 @@
 
     <p>PID loops are an essential part of robotics and automation, and university never covered them. So I decided to teach myself, using what I had at hand: a fan, a pipe, a ping pong ball and an Arduino. The goal is simple. Float the ball in the pipe and hold it at a set height.</p>
 
-    <div class="media-gap">MEDIA GAP: video of the ball hovering</div>
+    <div class="media-pair">
+      <figure class="photo" style="flex: 0.75"><img src="img/pid-hover.jpg" width="1050" height="1400" alt="An orange ping pong ball floating halfway up a clear pipe held in a clamp stand, with the fan motor clamped underneath"><figcaption>Holding its height</figcaption></figure>
+      <figure class="photo" style="flex: 1.333"><img src="img/pid-setup.jpg" width="1400" height="1050" alt="The whole rig on a desk: pipe and fan in a clamp stand, bench power supply, multimeter, breadboard with three knobs, the Arduino and a laptop showing code and serial output"><figcaption>The whole setup</figcaption></figure>
+    </div>
 
     <h2>Gathering the parts</h2>
     <p>The ball came from home and the fan came from a model construction kit. The pipe I had to order: 350 mm long, with a 42 mm bore for a 40 mm ball.</p>
@@ -43,7 +42,7 @@
     <p>For the first few days I had no clamp stand. I held the pipe by hand at first, then sat it on two 9 V batteries, with the motor taped to my desk.</p>
     <p>To stop the ball dropping onto the blades, I made two small holes near the bottom of the pipe with the reamer on my Swiss Army knife, threaded a jumper wire across, and taped it tight. At the top, the ultrasonic distance sensor just fit over the end of the pipe, so I taped it on, looking straight down at the ball.</p>
 
-    <div class="media-gap">MEDIA GAP: photo of the rig</div>
+    <figure class="photo"><img src="img/pid-rig-off.jpg" width="1400" height="1050" alt="The rig with the power supply output off and the ball resting on the stop near the bottom of the pipe"><figcaption>Powered down, with the ball resting on the stop</figcaption></figure>
 
     <h2>The electronics</h2>
     <p>The brain is an Arduino Uno. An L293D chip drives the fan motor from a bench supply at 15 V, and an HC-SR04 ultrasonic sensor measures how far down the ball is. Three potentiometers act as live knobs for P, I and D, so I can tune while it runs. There's also a switch to enable the motor, and a button that bumps the target up by 6 cm so I can test how it reacts to a sudden change.</p>
