@@ -51,12 +51,6 @@
     <p>The brain is an Arduino Uno. An L293D chip drives the fan motor from a bench supply at 15 V, and an HC-SR04 ultrasonic sensor measures how far down the ball is. Three potentiometers act as live knobs for P, I and D, so I can tune while it runs. There's also a switch to enable the motor, and a button that bumps the target up by 6 cm so I can test how it reacts to a sudden change.</p>
     <figure class="photo"><img src="img/pid-breadboard.jpg" width="1400" height="1050" alt="Breadboard with three blue potentiometers, a toggle switch, a push button, a buzzer and the L293D chip, wired to the Arduino, with a multimeter and the bench supply behind"><figcaption>Three knobs for P, I and D, the enable switch and the step button, with the L293D further along the board</figcaption></figure>
 
-    <p>Things didn't work first time:</p>
-    <ul>
-      <li><strong>The motor spun backwards.</strong> I noticed because I could feel air pushing out of the base instead of up the pipe. I had the motor wires crossed over.</li>
-      <li><strong>The enable switch was wired wrong.</strong> It's a three-pin toggle switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round.</li>
-      <li><strong>The chip got warm and the motor died.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been.</li>
-    </ul>
 
     <h2>What PID actually is</h2>
     <p>Before touching the circuit, the first thing I learned was that PID is actually just a maths equation. I didn't expect it to be that simple. The sensor measures where the ball is, and the error is the gap between that and where I want it. The three terms each turn that error into a push from the fan:</p>
@@ -103,6 +97,18 @@
       <figure class="photo" style="flex: 1"><img src="img/pid-i08.jpg" width="1400" height="758" alt="Serial Plotter: ball height mostly sitting just above a 16 cm target line with small dips"><figcaption>I down to 0.8: less sway</figcaption></figure>
     </div>
     <p>Final settings: P 3, I 0.5, D 0.5.</p>
+
+    <h2>Mistakes, and what each one taught me</h2>
+    <ul>
+      <li><strong>Motor taped to the desk.</strong> No clamp stand for days, so the motor was taped down and I held the tube by hand. Any wobble in my hand was a disturbance the loop had to fight.</li>
+      <li><strong>Tiny yellow prop.</strong> It couldn't lift the ball because it didn't seal with the pipe. A bigger prop that fills the 42 mm pipe lifts it at about 11 V, 0.2 A.</li>
+      <li><strong>No adapter for the new prop.</strong> The right prop is no use until it fits the shaft. Check the mounting as well as the size.</li>
+      <li><strong>Motor spinning backwards.</strong> I felt air pushing out of the base instead of up the pipe. A DC motor's direction depends on which way round it's wired, and I had the wires crossed over.</li>
+      <li><strong>Enable switch wired wrong.</strong> It's a three-pin toggle switch, with the middle pin shared between the two positions. I'd wired it to pins 1 and 2, so the motor wouldn't run when I switched it on. Moving the wire to pins 2 and 3 flipped it round. Check the simple things first.</li>
+      <li><strong>Warm chip, dead motor.</strong> I went over the board with a multimeter and found a spot on the breadboard where two terminals were connected that shouldn't have been. Test the connections before blaming the parts.</li>
+      <li><strong>All gains at 10, working backwards.</strong> I tuned blind before I knew the sketch prints Kp, Ki and Kd. Start low, raise one gain at a time, and read the numbers.</li>
+      <li><strong>Kd from the knob read 0.17, not 0.94.</strong> Knobs drift and are hard to set exactly. Typing p, i or d locks the gains.</li>
+    </ul>
 
     <h2>What's next</h2>
     <p>If I did it again, I'd spend more time learning about I. As for the rig, it's done its job. It can be taken apart and the parts used for something else.</p>
